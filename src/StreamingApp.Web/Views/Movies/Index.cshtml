@@ -1,0 +1,58 @@
+@model StreamingApp.Application.DTOs.PaginatedMovieDto
+
+@{
+    ViewData["Title"] = "Danh sách phim";
+}
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="text-gold"><i class="fas fa-film"></i> Thư viện Phim</h1>
+    </div>
+    <div class="col-md-4">
+        <form asp-action="Index" method="get" class="d-flex">
+            <input type="text" name="keyword" class="form-control me-2" placeholder="Tìm kiếm phim..." value="@ViewBag.Keyword" />
+            <button type="submit" class="btn btn-cinema"><i class="fas fa-search"></i></button>
+        </form>
+    </div>
+</div>
+
+<div class="movie-grid">
+    @foreach (var item in Model.Items)
+    {
+        <div class="movie-card">
+            <img src="@(string.IsNullOrEmpty(item.PosterUrl) ? "https://via.placeholder.com/250x350?text=No+Poster" : item.PosterUrl)" 
+                 class="movie-poster" alt="@item.Title" />
+            <div class="movie-info">
+                <h5 class="movie-title">@item.Title</h5>
+                <div class="movie-meta mb-3">
+                    <span><i class="fas fa-calendar-alt"></i> @item.ReleaseYear</span>
+                    <span><i class="fas fa-star text-warning"></i> @item.Rating/10</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-cinema btn-sm">
+                        <i class="fas fa-play"></i> Xem chi tiết
+                    </a>
+                    <div class="btn-group">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Xóa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                    <a class="page-link bg-dark text-gold border-gold" asp-action="Index" 
+                       asp-route-pageNumber="@i" asp-route-keyword="@ViewBag.Keyword">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

@@ -1,0 +1,60 @@
+@model StreamingApp.Application.DTOs.MovieDto
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@(string.IsNullOrEmpty(Model.PosterUrl) ? "https://via.placeholder.com/400x600?text=No+Poster" : Model.PosterUrl)" 
+             class="img-fluid rounded border-gold shadow-lg" alt="@Model.Title" />
+    </div>
+    <div class="col-md-8">
+        <h1 class="text-gold display-4">@Model.Title</h1>
+        <div class="mb-4">
+            <span class="badge bg-gold text-dark me-2">@Model.Genre</span>
+            <span class="badge bg-secondary">@Model.ReleaseYear</span>
+            <span class="badge bg-warning text-dark"><i class="fas fa-star"></i> @Model.Rating/10</span>
+            <span class="badge bg-info text-dark"><i class="fas fa-clock"></i> @Model.DurationMinutes min</span>
+        </div>
+        
+        <p class="lead">@Model.Description</p>
+        
+        <div class="row mt-4">
+            <div class="col-sm-6">
+                <p><strong>Đạo diễn:</strong> @Model.Director</p>
+                <p><strong>Diễn viên:</strong> @Model.Actors</p>
+            </div>
+            <div class="col-sm-6">
+                <p><strong>Trạng thái:</strong> @Model.Status</p>
+                <p><strong>Ngày thêm:</strong> @Model.CreatedAt.ToShortDateString()</p>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-cinema">
+                <i class="fas fa-edit"></i> Chỉnh sửa
+            </a>
+            <a asp-action="Index" class="btn btn-outline-light ms-2"> Quay lại danh sách</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h2 class="text-gold border-bottom border-gold pb-2 mb-4">▶️ Trình phát Video</h2>
+        <div class="video-container">
+            <video controls preload="auto">
+                <source src="@Model.VideoUrl" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ phát video.
+            </video>
+        </div>
+        <p class="mt-2 text-muted small">URL Video: @Model.VideoUrl</p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Placeholder for video handling logic if needed
+    </script>
+}

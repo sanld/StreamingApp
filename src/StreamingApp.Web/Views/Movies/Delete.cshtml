@@ -1,0 +1,31 @@
+@model StreamingApp.Application.DTOs.MovieDto
+
+@{
+    ViewData["Title"] = "Xóa phim: " + Model.Title;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card bg-secondary-dark border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Xác nhận xóa</h3>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead">Bạn có chắc chắn muốn xóa bộ phim này không?</p>
+                <h2 class="text-gold my-4">@Model.Title</h2>
+                
+                <div class="alert alert-warning bg-dark text-warning border-warning">
+                    Hành động này không thể hoàn tác. Dữ liệu phim sẽ bị xóa vĩnh viễn khỏi hệ thống.
+                </div>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                        <a asp-action="Index" class="btn btn-outline-light">Quay lại</a>
+                        <button type="submit" class="btn btn-danger">Xác nhận Xóa</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

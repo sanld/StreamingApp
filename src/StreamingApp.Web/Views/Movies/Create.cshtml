@@ -1,0 +1,90 @@
+@model StreamingApp.Application.DTOs.CreateMovieDto
+
+@{
+    ViewData["Title"] = "Thêm phim mới";
+}
+
+<h1 class="text-gold mb-4"><i class="fas fa-plus-circle"></i> Thêm phim mới</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card bg-secondary-dark border-gold">
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Title" class="form-label">Tiêu đề</label>
+                            <input asp-for="Title" class="form-control" placeholder="Tên phim..." />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Genre" class="form-label">Thể loại</label>
+                            <input asp-for="Genre" class="form-control" placeholder="Hành động, Viễn tưởng..." />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Mô tả</label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Nội dung phim..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Director" class="form-label">Đạo diễn</label>
+                            <input asp-for="Director" class="form-control" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ReleaseYear" class="form-label">Năm phát hành</label>
+                            <input asp-for="ReleaseYear" class="form-control" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Rating" class="form-label">Đánh giá (0-10)</label>
+                            <input asp-for="Rating" class="form-control" step="0.1" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Actors" class="form-label">Diễn viên</label>
+                        <input asp-for="Actors" class="form-control" placeholder="Diễn viên 1, Diễn viên 2..." />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PosterUrl" class="form-label">URL Poster (Ảnh)</label>
+                            <input asp-for="PosterUrl" class="form-control" placeholder="https://..." />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="VideoUrl" class="form-label">URL Video (MP4)</label>
+                            <input asp-for="VideoUrl" class="form-control" placeholder="file:///... hoặc https://..." />
+                            <span asp-validation-for="VideoUrl" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DurationMinutes" class="form-label">Thời lượng (phút)</label>
+                        <input asp-for="DurationMinutes" class="form-control" />
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-action="Index" class="btn btn-outline-light">Hủy bỏ</a>
+                        <button type="submit" class="btn btn-cinema">Lưu phim</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="alert alert-info bg-secondary-dark border-info text-light">
+            <h4><i class="fas fa-info-circle"></i> Hướng dẫn Video URL</h4>
+            <p><strong>Cách 1: File máy tính</strong><br/><code>file:///C:/Movies/film.mp4</code></p>
+            <p><strong>Cách 2: Server LAN</strong><br/><code>http://192.168.1.5:8000/film.mp4</code></p>
+            <p><strong>Cách 3: Online</strong><br/><code>https://domain.com/video.mp4</code></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
